@@ -1,0 +1,40 @@
+﻿@model OnlineBankingApplication.Areas.Identity.Data.ApplicationUser
+
+@{
+    ViewData["Title"] = "Delete User";
+}
+
+<div class="container mt-4">
+    <h2 class="text-danger">Delete / Disable User</h2>
+    <h4 class="mb-4">Are you sure you want to delete ? Once deleting this action can not be undone</h4>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="card-title">User's Data</h5>
+            <hr />
+            <dl class="row">
+                <dt class="col-sm-3">AFM</dt>
+                <dd class="col-sm-9">@Model.AFM</dd>
+
+                <dt class="col-sm-3">Last Name</dt>
+                <dd class="col-sm-9">@Model.LastName</dd>
+
+                <dt class="col-sm-3">First Name</dt>
+                <dd class="col-sm-9">@Model.FirstName</dd>
+
+                <dt class="col-sm-3">Email</dt>
+                <dd class="col-sm-9">@Model.Email</dd>
+
+                <dt class="col-sm-3">Phone Number</dt>
+                <dd class="col-sm-9">@Model.PhoneNumber</dd>
+            </dl>
+        </div>
+    </div>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        
+        <button type="submit" class="btn btn-danger px-4">Delete</button>
+        <a asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
+    </form>
+</div>

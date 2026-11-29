@@ -1,0 +1,56 @@
+﻿@model OnlineBankingApplication.DTOs.ExternalTransferDTO
+
+
+@if (ViewBag.NoAccounts == true)
+{
+    <div class="alert alert-warning shadow-sm border-start border-warning border-4">
+        <h4>External Transfer Unavailable</h4>
+        <p class="mb-1">You must have at least <strong>one (1)</strong> personal account to make an external transfer.</p>
+        <small>Contact a bank officer to open your first account.</small>
+            
+        <div class="mt-4">
+            <a asp-action="Index" class="btn btn-outline-dark btn-sm">
+                <i class="bi bi-arrow-left"></i> Back to My Accounts
+            </a>
+        </div>
+    </div>
+}
+else
+{
+    <h2>External Money Transfer</h2>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <form asp-action="ExternalTransfer" method="post" class="card shadow-sm p-4 border-top border-warning border-2">
+            
+                <div asp-validation-summary="All" class="text-danger mb-3 fw-bold"></div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Choose Personal Account:</label>
+                    <select asp-for="SenderAccountId" class="form-control" asp-items="ViewBag.AccountsList">
+                        <option value="">-- Choose Account --</option>
+                    </select>
+                    <span asp-validation-for="SenderAccountId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Destination Account Number:</label>
+                    <input asp-for="ReceiverAccountNumber" class="form-control" placeholder="GR1234567890..." />
+                    <span asp-validation-for="ReceiverAccountNumber" class="text-danger"></span>
+                    <div class="form-text text-muted">Insert carefully receiver's account number</div>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Amount" class="form-label fw-bold">Amount (€)</label>
+                    <input asp-for="Amount" class="form-control form-control-lg" placeholder="π.χ. 100.00" />
+                    <span asp-validation-for="Amount" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-warning px-4">Send</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}

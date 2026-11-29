@@ -1,0 +1,74 @@
+﻿@model IEnumerable<OnlineBankingApplication.Areas.Identity.Data.Account>
+
+@{
+    ViewData["Title"] = "Accounts";
+    
+}
+
+<div class="container mt-5">
+    
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning shadow-sm">
+            <h4>Sorry you don't have an account yet !</h4>
+            <small>Contact bank officer to create a new one</small>
+        </div>
+    }
+    else
+    {
+        <div class="d-flex flex-column align-items-start mb-4">
+            <h2 class="text-primary">My Accounts</h2>
+        
+            <form asp-controller="CustomerDashboard" asp-action="Index" method="get" class="d-flex align-items-center bg-light p-2 rounded shadow-sm">
+                <label class="me-2 mb-0 fw-bold">Show currency in:</label>
+            
+                <select name="currency" class="form-select form-select-sm w-auto me-2">
+                    <option value="EUR" selected="@(ViewBag.SelectedCurrency == "EUR")">Euro €</option>
+                    <option value="USD" selected="@(ViewBag.SelectedCurrency == "USD")">US Dollar $</option>
+                    <option value="GBP" selected="@(ViewBag.SelectedCurrency == "GBP")">British Pound £</option>
+                    <option value="CHF" selected="@(ViewBag.SelectedCurrency == "CHF")">Swiss Franc CHF</option>
+                    <option value="AUD" selected="@(ViewBag.SelectedCurrency == "AUD")">Australian Dollar A$</option>
+                </select>
+            
+                <button type="submit" class="btn btn-sm btn-primary">Apply</button>
+            </form>
+        </div>
+        <div class="row">
+            @foreach (var account in Model)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card shadow-sm h-100 border-top border-primary border-2">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title text-muted mb-0">@account.Type</h5>
+                                <span class="badge bg-light text-dark border">@account.Branch</span>
+                            </div>
+                            
+                            <h3 class="fw-bold mb-1 text-success">
+                                @if (ViewBag.SelectedCurrency == "EUR")
+                                {
+                                    @account.Balance.ToString("C2")
+                                }
+                                else
+                                {
+                                    @account.Balance.ToString("N2") @ViewBag.CurrencySymbol
+                                }
+                            </h3>
+                        
+                            <p class="font-monospace text-secondary mb-3">@account.AccountNumber</p>
+                        
+                            <div class="d-grid">
+                                <a asp-controller="CustomerDashboard" asp-action="InternalTransfer" asp-route-senderAccountId="@account.Id" class="btn btn-outline-primary">Internal Transfer</a>
+                                <a asp-controller="CustomerDashboard" asp-action="ExternalTransfer" asp-route-senderAccountId="@account.Id" class="btn btn-outline-primary">External Transfer</a> 
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+
+
+
